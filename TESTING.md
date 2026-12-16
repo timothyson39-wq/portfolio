@@ -1,16 +1,19 @@
-# Testing
+# Review 2 browser checks · December 16, 2026
 
-Chromium rendered with CSS inlined from local files because browser navigation to localhost and a mock origin was blocked.
+## Before the change
 
-- PASS home at 1440px: no horizontal overflow
-- PASS case at 1440px: no horizontal overflow
-- PASS skip link first in tab order at 1440px
-- PASS home at 768px: no horizontal overflow
-- PASS case at 768px: no horizontal overflow
-- PASS skip link first in tab order at 768px
-- PASS home at 320px: no horizontal overflow
-- PASS case at 320px: no horizontal overflow
-- PASS skip link first in tab order at 320px
-- PASS all local paths and fragment targets exist (static inspection)
+The published portfolio linked Magic Hand to research and described a pending prototype. The separate case study and guest arena both opened. The résumé PDF exported, GitHub loaded and LinkedIn displayed its sign-in page. Profile contents could not be verified. Career Research opened on retry.
 
-Pending: actual navigation, PDF download in browser, live deployment, external link clicks, peer feedback and exact Canvas instructions.
+## Local retest after the change
+
+| Page | 320 px | 768 px | 1440 px |
+| --- | --- | --- | --- |
+| Card view | Pass | Pass | Pass |
+| List view | Pass | Pass | Pass |
+| OOP Calculator | Pass | Pass | Pass |
+
+At each width the document had zero pixels of horizontal overflow. The first Tab focused Skip to content and Enter moved focus to main. All same-page fragment targets existed.
+
+In both homepage layouts, Tab 7 reached Résumé, Tab 10 reached Download résumé, and Tabs 11 and 12 reached GitHub and LinkedIn. Activating Projects and pressing Tab selected the case study URL ending in /magic-hand/portfolio/. The next Tab selected /magic-hand/portfolio/arena/. These checks verified the corrected destinations. They did not test gameplay or camera input.
+
+These are independent checks with simulated viewport widths. A classmate has not repeated the task.

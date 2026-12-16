@@ -9,4 +9,4 @@ Audience: internship reviewer or junior technical hiring manager. Direction: AI 
 - At 320, 768, 1440 px pages have no horizontal overflow; keyboard links and skip link work.
 
 ## Scope
-Static HTML/CSS, inline SVG, GitHub Pages planned. Group evidence pending. Other case studies deferred. Exact Canvas instructions not independently confirmed. AI-assisted development; owner review required before publication.
+Static HTML/CSS and inline SVG on GitHub Pages. Compare cards with a projects-first list using the same content. Canvas Review 2 instructions checked December 16, 2026. Group evidence and classmate feedback pending. AI-assisted development; owner review required before publication.
