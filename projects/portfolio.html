@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Designing my portfolio | Timothy Son</title>
+<meta name="description" content="How Timothy Son compared two portfolio layouts, tested keyboard navigation and fixed the route back from a case study.">
+<link rel="stylesheet" href="../css/styles.css?v=2">
+<style>
+main.wrap{max-width:54rem;overflow-wrap:anywhere}
+h1{max-width:18ch}
+section>p{max-width:68ch}
+figure{margin:1.6rem 0}
+.measure{display:grid;grid-template-columns:5ch 1fr 8ch;gap:.75rem;align-items:center;margin:.6rem 0;font-variant-numeric:tabular-nums}
+.measure span:last-child{text-align:right}
+.track{background:var(--line);border-radius:3px;overflow:hidden}
+.track i{display:block;background:var(--muted);height:.85rem}
+.track .chosen{background:var(--gold)}
+figcaption{margin-top:1.2rem;color:var(--muted);font-size:.95rem}
+.check{border-left:3px solid var(--gold);padding-left:1rem}
+@media(max-width:480px){.measure{font-size:.88rem;gap:.4rem}.card{padding:1rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap">
+<a class="brand" href="../list.html">Timothy Son</a>
+<nav aria-label="Article navigation"><a href="../list.html#projects">Projects</a><a href="#layout">Layout test</a><a href="#fix">Navigation fix</a><a href="../assets/Timothy_H_Son_Resume.pdf">Résumé</a></nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+<article>
+<section class="casehero">
+<p class="eyebrow">Portfolio design · IS218</p>
+<h1>Putting my work within reach</h1>
+<p class="lead">In my first layout, an internship reviewer scrolling down the page saw my introduction and background before any projects. I built two versions of this site to see how much sooner I could show the work.</p>
+<div class="actions"><a class="button primary" href="../list.html">Try the portfolio →</a><a class="button" href="https://github.com/timothyson39-wq/portfolio">View source ↗</a></div>
+</section>
+<section class="section" id="layout">
+<p class="eyebrow">01 / Design decision</p>
+<h2>Same projects, less scrolling</h2>
+<p>I chose a more compact introduction and a single project list above About. The <a href="../index.html">card layout</a> gives more space to my background. The <a href="../list.html">list layout</a> puts the case study, demo and source links alongside each project. A <a href="https://github.com/timothyson39-wq/portfolio/blob/main/build_list.py">Python script</a> builds the list from the same HTML so the descriptions stay in sync.</p>
+<figure class="card">
+<h3>Distance from the page top to Projects</h3>
+<p>Phone simulation · 390 × 844</p>
+<div class="measure">Cards <span class="track" aria-hidden="true"><i></i></span><span>1,663 px</span></div>
+<div class="measure">List <span class="track" aria-hidden="true"><i class="chosen" style="width:65.55%"></i></span><span>1,090 px</span></div>
+<p style="margin-top:1.5rem">Desktop · 1,440 × 844</p>
+<div class="measure">Cards <span class="track" aria-hidden="true"><i style="width:59.77%"></i></span><span>994 px</span></div>
+<div class="measure">List <span class="track" aria-hidden="true"><i class="chosen" style="width:30.07%"></i></span><span>500 px</span></div>
+<figcaption>In the <a href="https://github.com/timothyson39-wq/portfolio/blob/main/docs/REVIEW-3.md#browser-checks">Review 3 browser checks</a>, Projects started 573 pixels higher on the simulated phone and 494 pixels higher on desktop. These measurements describe the layout. I haven’t timed a reader completing the task.</figcaption>
+</figure>
+</section>
+<section class="section" id="fix">
+<p class="eyebrow">02 / Navigation</p>
+<h2>A return link that changed the view</h2>
+<p>Opening the calculator from the list worked. Following “Back to projects” silently switched to the card layout. I wanted a reader to continue through the list, so the calculator now says “Back to project list” and links to the Projects heading. That destination is the same even when a reader starts from cards.</p>
+<p class="check"><strong>Try the check.</strong> Open the <a href="../list.html#projects">project list</a>, select “Calculator case study” and use “Back to project list.” The Featured projects heading should appear in list view.</p>
+<p>Codex repeated the route with Enter at 390 and 1,440 pixels. Both checks returned to the list without horizontal overflow. See the <a href="https://github.com/timothyson39-wq/portfolio/commit/9d09617f21d13a413efdbd6b25499c14b80a9748">code change</a> and <a href="https://github.com/timothyson39-wq/portfolio/blob/main/docs/REVIEW-4.md#independent-navigation-test">test record</a>.</p>
+<p class="muted">This was an independent check. I don’t have a classmate’s issue or retry to report. The <a href="https://github.com/timothyson39-wq/portfolio/issues">issue tracker</a> is open for feedback.</p>
+</section>
+<section class="section" id="work">
+<p class="eyebrow">03 / Project evidence</p>
+<h2>What I want reviewers to see</h2>
+<p>I’m interested in AI application development. One responsibility in OpenAI’s <a href="https://openai.com/careers/forward-deployed-engineer-(fde)-nyc-new-york-city/">Forward Deployed Engineer posting</a> is working with customers to take a problem from initial discovery through deployment. My <a href="https://timothyson39-wq.github.io/career-research/">career research</a> led me to focus on explaining a design decision and showing how I checked it.</p>
+<div class="grid">
+<div class="card"><h3>Magic Hand</h3>
+<p>I designed and playtested the gesture controls. Drawing while dodging was difficult, so I separated drawing a spell from casting it. I used Codex for implementation and tests. Playtesting exposed a gap in the enemy-count check. It passed even when enemies arrived one at a time.</p>
+<div class="sources"><a href="https://timothyson39-wq.github.io/magic-hand/portfolio/">Read the case study</a><a href="https://timothyson39-wq.github.io/magic-hand/portfolio/arena/">Play as guest</a><a href="https://github.com/timothyson39-wq/magic-hand/tree/7c8f4c4eec5ff579771a03bf10b35b5ccebb1fc9">Game source</a></div></div>
+<div class="card"><h3>OOP Calculator</h3>
+<p>I used Git and GitHub to track revisions and automated checks for an AI-assisted Python calculator. The case study follows a command from user input through arithmetic to saved history and links to failed and passing test runs.</p>
+<div class="sources"><a href="oop-calculator.html">Read the calculator case study</a><a href="https://github.com/timothyson39-wq/my-oop-calculator">Calculator source</a></div></div>
+</div>
+<p style="margin-top:1.5rem"><strong>Group Customer Studio · Unfinished</strong><br>I still need to verify my contribution against the team repository before publishing the group case study.</p>
+<p class="muted">I used Codex to implement the portfolio layouts and run browser checks. My next check is to watch a reader find a project and its source on a physical phone.</p>
+</section>
+</article>
+</main>
+<footer class="footer"><div class="wrap"><nav aria-label="Professional links"><a href="../assets/Timothy_H_Son_Resume.pdf">Résumé (PDF)</a><a href="https://github.com/timothyson39-wq">GitHub ↗</a><a href="https://www.linkedin.com/in/timothy-son-9752743a9/">LinkedIn ↗</a><a href="#main">Back to top ↑</a></nav></div></footer>
+</body></html>
