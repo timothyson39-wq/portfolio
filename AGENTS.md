@@ -1,0 +1,2 @@
+# Working instructions
+Read SPEC.md and TESTING.md. Explain changes and obtain owner approval before repository modifications. Keep claims grounded in actual evidence; identify AI assistance and distinguish foundational skills from proficiency. Do not publish private reflection or contact details beyond the approved public résumé. Test affected pages; record Changed / Checked / Next. Do not fabricate peer feedback or group contributions.
