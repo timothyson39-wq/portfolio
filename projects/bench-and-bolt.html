@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench &amp; Bolt | Timothy Son</title>
+<meta name="description" content="Timothy Son’s solo IS218 case study follows one bike tag through a Flask and SQLite repair desk, including the receipt fix and restart tests.">
+<link rel="stylesheet" href="../css/styles.css?v=2">
+<style>
+main{overflow-wrap:anywhere}
+.casehero{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center;border-bottom:1px solid var(--line)}
+.casehero h1{font-size:clamp(2.55rem,6vw,4.9rem);margin-bottom:.25em}
+.paper{background:#f5f6ef;color:#172f2a;border-radius:14px;transform:rotate(2deg);padding:1.3rem 1.6rem;box-shadow:6px 7px #50604a}
+.paper div,.paper strong{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.paper div{font:bold .78rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+.paper div:after{content:"";width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid #cccfc1}
+.paper img{display:block;margin:.8rem auto;width:86%}
+.paper strong{border-top:2px dashed #9da893;padding-top:.8rem;font:700 1.6rem ui-monospace,monospace}
+.paper span{padding:.3rem .6rem;background:#d0ef72;border-radius:4px;font:600 .88rem system-ui}
+h2{letter-spacing:-.02em}
+.section>p{max-width:70ch}
+fieldset{border:0;padding:0;margin:1.6rem 0 0;min-width:0}
+legend,input{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+label{display:inline-block;cursor:pointer;padding:.65rem 1rem;border:1px solid var(--line);border-radius:5px;margin:.2rem .35rem .25rem 0;font-weight:650}
+input:focus-visible+label{outline:3px solid var(--text);outline-offset:3px}
+input:checked+label{background:var(--gold);color:var(--bg)}
+figure{display:none;margin:1.5rem 0 0;gap:2rem;grid-template-columns:1fr 1.5fr;align-items:start}
+#intake:checked~.first,#dates:checked~.second,#pickup:checked~.third{display:grid}
+figure img{display:block;width:100%;height:auto;border-radius:.55rem}
+figcaption{padding-top:1rem}
+figcaption strong{color:var(--gold)}
+.row p:last-child{margin:0}
+@media(max-width:720px){.casehero,figure{grid-template-columns:1fr;gap:1.2rem}.paper{max-width:350px;margin:1rem auto;width:94%}label{padding:.65rem .5rem;font-size:.86rem;margin-right:.1rem}figcaption{padding:0}.casehero{padding:2rem 0}}
+@media print{figure{display:grid}label{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap"><a class="brand" href="../list.html">Timothy Son</a>
+<nav aria-label="Article navigation"><a href="../list.html#projects">Projects</a><a href="#walkthrough">Follow the bike</a><a href="#role">My role</a><a href="#checks">Tests</a></nav></div></header>
+<main class="wrap" id="main" tabindex="-1"><article>
+<section class="casehero">
+<div><p class="eyebrow">IS218 · Group Customer Studio · Solo build</p>
+<h1>Bench &amp; Bolt</h1>
+<p class="lead">Two bikes come in under the same name. Which one is ready to go home?</p>
+<p>I designed a repair desk where staff write a short ID on a bike tag and use that same ID to find the work order at pickup.</p>
+<div class="actions"><a class="button primary" href="#walkthrough">Follow BB-0003 ↓</a><a class="button" href="https://github.com/timothyson39-wq/bench-and-bolt/archive/5a53b2b715e425260155e9f6c8b878e5c0293d88.zip">Download app (ZIP)</a></div>
+<div class="sources"><a href="https://github.com/timothyson39-wq/bench-and-bolt/blob/5a53b2b715e425260155e9f6c8b878e5c0293d88/HANDOFF.md">Run locally</a><a href="https://github.com/timothyson39-wq/bench-and-bolt/tree/5a53b2b715e425260155e9f6c8b878e5c0293d88">View source ↗</a></div></div>
+<div class="paper" aria-label="Example bike tag for a fictional repair"><div>Bench &amp; Bolt · City bike</div>
+<img src="../assets/bench/bike.svg" alt="Illustration of the city bike" width="240" style="height:auto">
+<strong>BB-0003 <span>Metro 3</span></strong></div>
+</section>
+<section class="section" id="role">
+<p class="eyebrow">My role</p><h2>Why I chose a walk-in desk</h2>
+<p>Maya Chen, the simulated shop owner in the <a href="https://github.com/timothyson39-wq/bench-and-bolt/blob/5a53b2b715e425260155e9f6c8b878e5c0293d88/customer-kit/scenarios/repair-shop.md">course brief</a>, had repair requests scattered across messages and paper. An online form could save staff time, but a rider might only be able to describe a noise. I chose staff intake so the mechanic could inspect the bike and ask questions on the spot.</p>
+<p>I first suggested writing a phone number on the bike. A generated ID solved two problems at once. It distinguishes two bikes owned by the same rider and keeps contact details off the tag and out of the database.</p>
+<p>I worked independently. I chose the intake flow, calendar, decision rules and pickup details. I used Codex to simulate the customer, implement the Flask and SQLite app, and run the checks. <a href="https://github.com/timothyson39-wq/bench-and-bolt/blob/5a53b2b715e425260155e9f6c8b878e5c0293d88/customer-kit/CUSTOMER-NOTES.md">Read the customer notes</a>.</p>
+</section>
+<section class="section" id="walkthrough">
+<p class="eyebrow">One repair · Three views</p><h2>Follow BB-0003 through the shop</h2>
+<p>Choose a stage to see the recorded browser test. Open any screenshot for a full-size view. All riders and records are fictional.</p>
+<fieldset><legend>Repair stage</legend>
+<input type="radio" name="stage" id="intake" checked><label for="intake">1. Intake</label>
+<input type="radio" name="stage" id="dates"><label for="dates">2. Calendar</label>
+<input type="radio" name="stage" id="pickup"><label for="pickup">3. Pickup</label>
+<figure class="first"><figcaption><h3>A tag for the frame</h3>
+<p>A blank problem description left two bikes in the queue. After the tester entered “Wheel noise,” the desk saved the third bike as <strong>BB-0003</strong>.</p>
+<p>The employee can copy the ID immediately. “Pending review” tells the next shift that the shop still needs to decide whether to take the job.</p></figcaption>
+<a href="../assets/bench/review-3-queue.png"><img src="../assets/bench/review-3-queue.png" alt="Open full queue screenshot showing BB-0003 pending review with wheel noise"></a></figure>
+<figure class="second"><figcaption><h3>Two dates, two meanings</h3>
+<p>The rider preferred December 21. After acceptance the shop estimated December 20, then revised it to <strong>December 22</strong>.</p>
+<p>I wanted both dates visible so the employee could explain the difference. Clicking the estimate on the 22nd found just BB-0003. Neither date guarantees an appointment.</p></figcaption>
+<a href="../assets/bench/review-3-calendar.png"><img src="../assets/bench/review-3-calendar.png" alt="Open calendar showing the preferred day on December 21 and estimate on December 22"></a></figure>
+<figure class="third"><figcaption><h3>One bike on the receipt</h3>
+<p>At pickup, a different employee can explain the wheel noise, the loose fitting and the adjustment. The fee shows <strong>$0.00</strong> because the work was complimentary. A blank fee would have blocked completion.</p>
+<p>The receipt came from the saved repair after a server restart.</p></figcaption>
+<a href="../assets/bench/review-4-receipt.png"><img src="../assets/bench/review-4-receipt.png" alt="Open the completed BB-0003 receipt showing the repair and zero fee"></a></figure>
+</fieldset>
+</section>
+<section class="section" id="checks">
+<p class="eyebrow">What changed</p><h2>The first receipt showed a second rider</h2>
+<p>In the earlier build, “View tag receipt” reopened the queue with the selected bike expanded. A two-rider check exposed the other rider’s name and tag. Codex found the issue and <a href="https://github.com/timothyson39-wq/bench-and-bolt/commit/885696441e902ea8223dd2f8ba45a5c183cffa16">changed the receipt</a> to fetch a single record. The repeat check found only the selected rider, with no editing controls.</p>
+<div class="timeline">
+<div class="row"><h3>Can a pending repair skip inspection?</h3><p>A <a href="https://github.com/timothyson39-wq/bench-and-bolt/blob/5a53b2b715e425260155e9f6c8b878e5c0293d88/test_workflow.py">direct completion request</a> returned HTTP 422. The test compared every stored field before and after the rejection. None changed.</p></div>
+<div class="row"><h3>What survived two restarts?</h3><p>Chrome found the original problem by tag after the first restart and the completed repair after the second. The print check generated a PDF with staff controls hidden. <a href="https://github.com/timothyson39-wq/bench-and-bolt/blob/5a53b2b715e425260155e9f6c8b878e5c0293d88/review-4-browser.txt">Browser results</a> · <a href="https://github.com/timothyson39-wq/bench-and-bolt/blob/5a53b2b715e425260155e9f6c8b878e5c0293d88/review-4-tests.txt">21 passing tests</a></p></div>
+</div>
+</section>
+<section class="section"><h2>Try the repair desk</h2>
+<p>Download the app and use the two-bike task in the setup guide. It runs locally on a trusted staff computer with Python 3.11+ and SQLite. Use fictional records only.</p>
+<div class="actions"><a class="button primary" href="https://github.com/timothyson39-wq/bench-and-bolt/blob/5a53b2b715e425260155e9f6c8b878e5c0293d88/HANDOFF.md">Setup and pickup task ↗</a><a class="button" href="https://github.com/timothyson39-wq/bench-and-bolt">GitHub repository ↗</a></div>
+<p class="muted" style="margin-top:1.5rem">I deferred the simulated customer’s follow-up flag after the course scope freeze. It would need a saved marker that staff could edit only while a request was pending. Physical printing and human usability remain unverified. I had no teammate review, classmate issue or peer retry.</p>
+</section></article></main>
+<footer class="footer"><div class="wrap"><a href="../list.html#projects">← Back to project list</a> · <a href="#main">Back to top ↑</a></div></footer>
+</body></html>

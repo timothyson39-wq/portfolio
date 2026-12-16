@@ -17,3 +17,11 @@ At each width the document had zero pixels of horizontal overflow. The first Tab
 In both homepage layouts, Tab 7 reached Résumé, Tab 10 reached Download résumé, and Tabs 11 and 12 reached GitHub and LinkedIn. Activating Projects and pressing Tab selected the case study URL ending in /magic-hand/portfolio/. The next Tab selected /magic-hand/portfolio/arena/. These checks verified the corrected destinations. They did not test gameplay or camera input.
 
 These are independent checks with simulated viewport widths. A classmate has not repeated the task.
+
+## Bench & Bolt final article · December 16, 2026
+
+**Changed** — Added a solo case study with the bike tag, three recorded stages, the receipt fix, evidence links and a downloadable local build. Linked it from the card view, generated list and portfolio article.
+
+**Checked** — Chrome at 320, 390, 768 and 1440 pixels opened the article through all three entry points. On all four pages, the first Tab and Enter reached main, in-page links had targets and there was no horizontal overflow. Arrow keys cycled through intake, calendar and pickup. All four article images loaded. Codex ran these checks using desktop viewports.
+
+**Next** — Verify the deployed page. Physical phone testing and real peer review remain unverified.
