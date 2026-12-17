@@ -25,3 +25,11 @@ These are independent checks with simulated viewport widths. A classmate has not
 **Checked** — Chrome at 320, 390, 768 and 1440 pixels opened the article through all three entry points. On all four pages, the first Tab and Enter reached main, in-page links had targets and there was no horizontal overflow. Arrow keys cycled through intake, calendar and pickup. All four article images loaded. Codex ran these checks using desktop viewports.
 
 **Next** — Verify the deployed page. Physical phone testing and real peer review remain unverified.
+
+## Luma 0.4
+
+**Changed** — Added Luma to both featured project layouts, a case study on watch testing, a ten-second demonstration and the browser playground.
+
+**Checked** — Codex used Chromium at 320, 768 and 1440 pixels. Both layouts opened the case study. The video played, the demo opened and Liquid Metal could be selected. Each of the four pages had zero horizontal overflow. Tab and Enter reached main, and local fragment links resolved.
+
+**Next** — Confirm the published links and retest the revised simulation, haptics and battery use on a Galaxy Watch 7.

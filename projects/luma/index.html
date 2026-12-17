@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luma · Wear OS | Timothy Son</title>
+<meta name="description" content="How testing a digital fidget toy on a Galaxy Watch 7 changed the controls and the way the liquid moves.">
+<link rel="stylesheet" href="../../css/styles.css?v=2">
+<style>
+main.wrap{max-width:980px;overflow-wrap:anywhere}h1{margin:.1em 0}.intro{padding:3rem 0 2rem}.intro p,.story p{max-width:68ch}
+video{display:block;width:100%;border-radius:18px;border:1px solid var(--line)}
+figure{margin:0}figcaption{color:var(--muted);font-size:.92rem;padding:.8rem 0}
+.story{padding:2rem 0;border-bottom:1px solid var(--line)}.story h2{font-size:clamp(1.45rem,4vw,2.1rem)}
+footer{padding:2rem 0}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap"><a class="brand" href="../../index.html">Timothy Son</a><nav aria-label="Main navigation"><a href="../../index.html#projects">← All projects</a><a href="https://github.com/timothyson39-wq/luma">GitHub ↗</a></nav></div></header>
+<main id="main" class="wrap" tabindex="-1">
+<section class="intro"><p class="eyebrow">Personal project · Java · Wear OS</p><h1>Luma</h1>
+<p class="lead">Could a watch feel like a fidget toy?</p>
+<p>I saw a pocket fidget with a round screen and realized I already wore something similar. I wanted to feel the clicks of a ratchet and flick a ball around the edge of my Galaxy Watch 7.</p>
+<div class="actions"><a class="button primary" href="demo.html">Try the browser demo →</a><a class="button" href="https://github.com/timothyson39-wq/luma/tree/main/java">Read the Java code ↗</a></div></section>
+<figure><video controls playsinline preload="none" poster="preview.jpg" src="demo.mp4" aria-label="A ball bouncing beside a pool of liquid that splits into droplets and collects again"></video>
+<figcaption>Browser demo, 10 seconds, silent. A flick sends light through the ball on the left. On the right, the liquid spreads around the rim and breaks into drops. Haptics require a watch.</figcaption></figure>
+<section class="story"><h2>What I learned on my wrist</h2>
+<p>The ratchet was my favorite in the first watch test. Each notch gave me a clear click. The spinner felt disconnected because I saw more motion than I felt in my wrist. The next design gave it six markers and a pulse when each one crossed the top.</p>
+<p>Swiping right also kept closing the app while I played. I chose a two-second hold on empty space for the menu. The app now requests control of edge gestures during play, and the physical buttons still provide a way out.</p></section>
+<section class="story"><h2>Why the liquid felt like jelly</h2>
+<p>The first version stretched one picture and spawned three drops on a hard flick. I could feel the same problem on the watch as in the browser. The shape wobbled, but I couldn’t pull it apart with a finger.</p>
+<p>Version 0.4 models 112 particles. Nearby particles push apart when crowded and attract each other at a distance. The renderer draws a reflective surface where particles collect. A slow stir keeps the pool together, while a quick swipe can split it into several drops.</p>
+<div class="actions"><a href="https://github.com/timothyson39-wq/luma/blob/main/java/Motion.java">Particle motion ↗</a><a href="https://github.com/timothyson39-wq/luma/blob/main/java/Surface.java">Surface rendering ↗</a></div></section>
+<section class="story"><h2>My role and the evidence</h2>
+<p>I chose the interactions, sideloaded an early build, tested it on my watch and directed changes to the visuals and feedback. I used Codex to implement the Java app and browser preview, build the APK and run automated checks.</p>
+<p>Simulated strokes at 30, 60 and 90 updates per second checked that slow drags kept the pool together and fast flicks produced drops that rejoined. I still need to measure frame rate and battery use on the watch and retest the revised haptics.</p>
+<a href="https://github.com/timothyson39-wq/luma/blob/main/tests/Checks.java">Inspect the simulation checks ↗</a></section>
+<footer><a href="../../index.html#projects">← Back to projects</a></footer></main></body></html>
